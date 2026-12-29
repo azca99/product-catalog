@@ -9,6 +9,7 @@ export default function ProductsPage() {
   const [error, setError] = useState("");
 
   useEffect(() => {
+    // Primer endpoint
     fetch("https://dummyjson.com/products?limit=0")
       .then((response) => {
         if (!response.ok) {
