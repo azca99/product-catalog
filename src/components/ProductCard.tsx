@@ -7,11 +7,11 @@ type Props = {
 }
 
 
-// Funcion ProductsCard que recibe un objeto Props con una propiedad product
+// Funcion ProductCard que recibe un objeto Props con una propiedad product
 // de tipo Product. Renderiza una tarjeta de product.
-export default function ProductsCard({ product }: Props) {
+export default function ProductCard({ product }: Props) {
     return (
-        <div className="products-card">
+        <div className="product-card">
             <img src={product.thumbnail} alt={product.title} width={180} />
             <h3>
                 <Link to={`/products/${product.id}`}>
