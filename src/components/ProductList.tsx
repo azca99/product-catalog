@@ -7,7 +7,7 @@ type Props = {
 
 export default function ProductList({ products }: Props) {
     return (
-        <div className="products-list">
+        <div className="product-list">
             {products.map((product) => (
                 <ProductCard key={product.id} product={product} />
             ))}

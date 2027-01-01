@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import Title from "../components/Title";
 import ProductList from "../components/ProductList";
+import StatusMessage from "../components/StatusMessage";
 import type { Product, ProductResponse } from "../types/products";
 
 export default function ProductsPage() {
@@ -78,45 +79,47 @@ const sortedProducts = [...filteredProducts].sort((a, b) => {
 });
 
 //Renderizado
-if (loading) return <p>Loading products...</p>;
-if (error) return <p>{error}</p>;
+if (loading) return <StatusMessage message="Loading products..." />;
+if (error) return <StatusMessage message={error} />;
 
 return (
   <main>
     <Title text="Products" />
-    {categoriesLoading && <p>Loading categories...</p>}
-    {categoriesError && <p>{categoriesError}</p>}
-    
-    <input
-      type="text"
-      placeholder="Search products..."
-      value={search}
-      onChange={(event) => setSearch(event.target.value)}
-    />
+    {categoriesLoading && <StatusMessage message="Loading categories..." />}
+    {categoriesError && <StatusMessage message={categoriesError} />}
 
-    <select
-      value={selectedCategory}
-      onChange={(e) => setSelectedCategory(e.target.value)}
-    >
-      <option value="all">All Categories</option>
+    <div className="product-filters">
+      <input
+        type="text"
+        placeholder="Search products..."
+        value={search}
+        onChange={(event) => setSearch(event.target.value)}
+      />
 
-      {categories.map((category) => (
-        <option key={category} value={category}>
-          {category}
-        </option>
-      ))}
-    </select>
-    <select
-      value={sortOrder}
-      onChange={(event) => setSortOrder(event.target.value)}
-    >
-      <option value="asc">Price: Low to High</option>
-      <option value="desc">Price: High to Low</option>
-    </select>
-    <p> {sortedProducts.length} products found</p>
+      <select
+        value={selectedCategory}
+        onChange={(e) => setSelectedCategory(e.target.value)}
+      >
+        <option value="all">All Categories</option>
+
+        {categories.map((category) => (
+          <option key={category} value={category}>
+            {category}
+          </option>
+        ))}
+      </select>
+      <select
+        value={sortOrder}
+        onChange={(event) => setSortOrder(event.target.value)}
+      >
+        <option value="asc">Price: Low to High</option>
+        <option value="desc">Price: High to Low</option>
+      </select>
+    </div>
+    <StatusMessage message={`${sortedProducts.length} products found`} />
 
     {sortedProducts.length === 0 ? (
-      <p>No products found</p>
+      <StatusMessage message="No products found" />
     ) : (
       <ProductList products={sortedProducts} />
     )}
