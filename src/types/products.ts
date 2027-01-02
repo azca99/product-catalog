@@ -4,7 +4,6 @@ export interface Product {
   description: string;
   price: number;
   category: string;
-  phone: string;
   thumbnail: string;
 }
 
