@@ -174,3 +174,65 @@ footer {
     text-decoration: none;
     border-radius: 6px;
 }
+
+body.dark {
+    background-color: #0f172a;
+    color: #f4f6f8;
+    color-scheme: dark;
+}
+
+body.dark header,
+body.dark footer {
+    background-color: #020617;
+    color: #f4f6f8;
+}
+
+body.dark nav {
+    background-color: #1e293b;
+}
+
+body.dark nav a {
+    color: #f4f6f8;
+}
+
+body.dark nav a.active {
+    background-color: #93c5fd;
+    color: #0f172a;
+}
+
+body.dark .product-card,
+body.dark .product-filters,
+body.dark .product-detail {
+    background-color: #1e293b;
+    border-color: #475569;
+}
+
+body.dark input,
+body.dark select {
+    background-color: #334155;
+    color: #f4f6f8;
+    border-color: #64748b;
+}
+
+body.dark input::placeholder {
+    color: #cbd5e1;
+}
+
+body.dark a {
+    color: #93c5fd;
+}
+
+body.dark .home-page a,
+body.dark .product-detail a {
+    color: #ffffff;
+}
+
+.theme-button {
+    background-color: #334155;
+    color: white;
+    border: 1px solid #64748b;
+    border-radius: 6px;
+    padding: 8px 16px;
+    margin-top: 12px;
+    cursor: pointer;
+}
