@@ -136,7 +136,8 @@ footer {
     line-height: 1.6;
 }
 
-.product-detail a {
+.product-detail a,
+.not-found-page a {
     display: inline-block;
     margin-top: 20px;
     padding: 12px 20px;
@@ -223,7 +224,8 @@ body.dark a {
 }
 
 body.dark .home-page a,
-body.dark .product-detail a {
+body.dark .product-detail a,
+body.dark .not-found-page a {
     color: #ffffff;
 }
 
