@@ -1,75 +1,111 @@
-# React + TypeScript + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# Product Catalog
 
-Currently, two official plugins are available:
+## Description
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Product Catalog is a web application developed for the Interface Design subject of 2nd year DAM at San Valero.
 
-## React Compiler
+The application allows users to explore, search, filter and sort products obtained from an external API.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Features
 
-## Expanding the ESLint configuration
+- Product catalog and product detail pages.
+- Search by product name.
+- Filter by category.
+- Sort by price in ascending or descending order.
+- Dynamic result counter.
+- Loading and error messages.
+- Responsive design.
+- Light and dark themes with localStorage.
+- Custom 404 page.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Technologies
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- React
+- TypeScript
+- Vite
+- React Router
+- CSS
+- DummyJSON API
+- Git and GitHub
+- ESLint
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Installation and execution
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Install the dependencies:
 
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Start the development server:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm run dev
 ```
+
+Build the application:
+
+```bash
+npm run build
+```
+
+Check code quality:
+
+```bash
+npm run lint
+```
+
+## API endpoints
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| GET | /products?limit=0 | Retrieve all products |
+| GET | /products/category-list | Retrieve product categories |
+| GET | /products/:id | Retrieve product details |
+
+Base URL: https://dummyjson.com
+
+## Interface design
+
+### Gestalt principle: Proximity
+
+Search, category filtering and sorting controls are grouped within the same container because they share a common purpose: modifying the product list.
+
+![Proximity](docs/evidences/gestalt_proximity_filters.png)
+
+### Gestalt principle: Similarity
+
+Product cards share the same structure, dimensions, colors and typography. This helps users identify them as elements belonging to the same group.
+
+![Similarity](docs/evidences/gestalt_similarity_product_cards.png)
+
+### Responsive design
+
+CSS Grid and Flexbox are used to adapt the layout to different screen sizes.
+
+### Light and dark themes
+
+Users can switch between light and dark themes. Their preference is stored in localStorage.
+
+## Testing
+
+Manual tests were performed to verify:
+
+- Navigation and dynamic routes.
+- Search, filtering and sorting.
+- Loading and error states.
+- Empty results.
+- Theme switching.
+- Invalid routes.
+- Application build and linting.
+
+All test evidence is available in the [evidences folder](docs/evidences).
+
+## Version control
+
+The project follows a Gitflow workflow using main, develop and feature branches, together with issues, milestones and version tags.
+
+## Use of artificial intelligence
+
+AI was used as a learning and development support tool to clarify programming concepts, assist with debugging and review the implementation. The application was manually tested throughout its development.
